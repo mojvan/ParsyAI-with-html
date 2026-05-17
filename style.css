@@ -1,0 +1,464 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* تعریف فونت BTitr */
+@font-face {
+    font-family: 'BTitr';
+    src: url('/fonts/BTitr.eot');
+    src: url('/fonts/BTitr.eot?#iefix') format('embedded-opentype'),
+         url('/fonts/BTitr.woff2') format('woff2'),
+         url('/fonts/BTitr.woff') format('woff'),
+         url('/fonts/BTitr.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* فونت پیش‌فرض برای اعداد و حروف انگلیسی */
+body {
+    font-family: 'BTitr', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* کانتینر اصلی با استفاده از Flexbox برای بدون اسکرول */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    height: auto;
+    max-height: 98vh;
+}
+
+/* استایل مشترک برای هر دو کادر */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 30px 40px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+/* کادر اول - محتوای اصلی */
+.primary-card {
+    animation: fadeInUp 0.6s ease-out;
+    flex-shrink: 1;
+}
+
+/* کادر دوم - فوتر */
+.footer-card {
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+    padding: 20px 40px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+/* Logo */
+.logo {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* عنوان اصلی با فونت BTitr */
+h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    font-family: 'BTitr', 'Segoe UI', sans-serif;
+    text-align: center;
+    width: 100%;
+}
+
+.persian-text {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    font-family: 'BTitr', 'Segoe UI', sans-serif;
+    text-align: center;
+    width: 100%;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 15px;
+    font-weight: 500;
+    font-family: 'BTitr', 'Segoe UI', sans-serif;
+    text-align: center;
+    width: 100%;
+}
+
+.english-text {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e0e0;
+    font-style: italic;
+    text-align: center;
+    width: 100%;
+}
+
+.coming-soon {
+    margin-top: 25px;
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    animation: pulse 2s infinite;
+    font-family: 'BTitr', 'Segoe UI', sans-serif;
+    text-align: center;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(102, 126, 234, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+    }
+}
+
+.social-links {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-links a {
+    color: #999;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+    font-family: 'BTitr', 'Segoe UI', sans-serif;
+    text-align: center;
+}
+
+.social-links a:hover {
+    color: #667eea;
+}
+
+/* استایل فوتر - کادر دوم */
+.ai-note {
+    color: #555;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    font-family: 'BTitr', 'Segoe UI', sans-serif;
+    text-align: center;
+    width: 100%;
+}
+
+.ai-note span {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 600;
+}
+
+.copyright {
+    color: #777;
+    font-size: 0.8rem;
+    font-family: 'BTitr', 'Segoe UI', sans-serif;
+    text-align: center;
+    width: 100%;
+}
+
+.copyright span {
+    color: #667eea;
+    font-weight: 600;
+}
+
+/* Responsive Design - بدون اسکرول در همه اندازه‌ها */
+
+/* تبلت و موبایل‌های بزرگ */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+    
+    .main-container {
+        gap: 15px;
+        max-height: 96vh;
+    }
+    
+    .card {
+        padding: 20px 25px;
+    }
+    
+    .primary-card {
+        padding: 25px 25px;
+    }
+    
+    .footer-card {
+        padding: 15px 25px;
+    }
+    
+    .logo {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 15px;
+    }
+    
+    .logo svg {
+        width: 75px;
+        height: 75px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+    
+    .persian-text {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+    
+    .english-text {
+        font-size: 0.8rem;
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+    
+    .coming-soon {
+        margin-top: 18px;
+        padding: 8px 20px;
+        font-size: 0.75rem;
+    }
+    
+    .social-links {
+        margin-top: 20px;
+        gap: 15px;
+    }
+    
+    .social-links a {
+        font-size: 0.75rem;
+    }
+    
+    .ai-note {
+        font-size: 0.8rem;
+        margin-bottom: 6px;
+    }
+    
+    .copyright {
+        font-size: 0.7rem;
+    }
+}
+
+/* موبایل‌های کوچک */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .main-container {
+        gap: 12px;
+        max-height: 95vh;
+    }
+    
+    .card {
+        padding: 15px 18px;
+    }
+    
+    .primary-card {
+        padding: 20px 18px;
+    }
+    
+    .footer-card {
+        padding: 12px 18px;
+    }
+    
+    .logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 12px;
+    }
+    
+    .logo svg {
+        width: 60px;
+        height: 60px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 8px;
+    }
+    
+    .persian-text {
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+    }
+    
+    .subtitle {
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+    }
+    
+    .english-text {
+        font-size: 0.7rem;
+        margin-top: 8px;
+        padding-top: 8px;
+    }
+    
+    .coming-soon {
+        margin-top: 15px;
+        padding: 6px 16px;
+        font-size: 0.7rem;
+    }
+    
+    .social-links {
+        margin-top: 15px;
+        gap: 12px;
+    }
+    
+    .social-links a {
+        font-size: 0.7rem;
+    }
+    
+    .ai-note {
+        font-size: 0.7rem;
+        margin-bottom: 5px;
+    }
+    
+    .copyright {
+        font-size: 0.6rem;
+    }
+}
+
+/* صفحه‌های بسیار بلند (مثل گوشی‌های بلند) */
+@media (max-height: 700px) {
+    .logo {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 12px;
+    }
+    
+    .logo svg {
+        width: 70px;
+        height: 70px;
+    }
+    
+    h1 {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+    }
+    
+    .persian-text {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+    }
+    
+    .subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+    }
+    
+    .coming-soon {
+        margin-top: 12px;
+        padding: 6px 18px;
+    }
+    
+    .social-links {
+        margin-top: 12px;
+    }
+    
+    .primary-card {
+        padding: 15px 25px;
+    }
+    
+    .footer-card {
+        padding: 10px 25px;
+    }
+    
+    .main-container {
+        gap: 10px;
+    }
+}
+
+/* غیرفعال کردن اسکرول در کل صفحه */
+body, html {
+    overflow: hidden;
+    height: 100%;
+}
+
+/* اطمینان از وسط چین بودن همه متون */
+.primary-card *,
+.footer-card * {
+    text-align: center;
+}
